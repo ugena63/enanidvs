@@ -54,6 +54,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
     }
 
     .tabs {
@@ -134,7 +137,7 @@
       display: block;
     }
 
-    /* Cabecera de ficha sin nombre ni fecha */
+    /* Cabecera de ficha */
     .sheet-header {
       display: grid;
       grid-template-columns: 52px 1fr;
@@ -635,6 +638,18 @@
       resize: vertical;
     }
 
+    /* Estilo visual cuando se rellena automáticamente en modo solucionario */
+    body.show-solutions textarea.lined-area,
+    body.show-solutions input.lined-input,
+    body.show-solutions table.ficha-table input,
+    body.show-solutions .order-card select,
+    body.show-solutions .newspaper-box textarea {
+      background: var(--solution-bg) !important;
+      border-color: #4ade80 !important;
+      color: #14532d !important;
+      font-weight: 600;
+    }
+
     /* Caja de solucionario */
     .solution-box {
       display: none;
@@ -706,7 +721,7 @@
       }
       textarea.lined-area,
       input.lined-input {
-        background: #fff;
+        background: #fff !important;
       }
     }
   </style>
@@ -716,8 +731,8 @@
   <!-- Barra de navegación entre Prueba B y Prueba A -->
   <div class="toolbar">
     <div class="tabs">
-      <button class="tab-btn active" data-target="prueba-b" onclick="switchTest('prueba-b')">Nivel Fácil</button>
-      <button class="tab-btn" data-target="prueba-a" onclick="switchTest('prueba-a')">Nivel difícil</button>
+      <button class="tab-btn active" data-target="prueba-b" onclick="switchTest('prueba-b')">Prueba B (Págs. 1-2)</button>
+      <button class="tab-btn" data-target="prueba-a" onclick="switchTest('prueba-a')">Prueba A (Págs. 3-4)</button>
     </div>
     <div class="actions">
       <button class="action-btn check" id="toggle-sol-btn" onclick="toggleSolutions()">👁️ Ver solucionario</button>
@@ -733,7 +748,7 @@
       <header class="sheet-header">
         <div class="unit-badge">4</div>
         <div class="header-top-row">
-          <h1 class="eval-title">Suerte enani ! tk</h1>
+          <h1 class="eval-title">Prueba de evaluación</h1>
           <span class="prueba-tag">PRUEBA B</span>
         </div>
       </header>
@@ -810,7 +825,7 @@
           <span class="act-num">1</span>
           <span class="act-title">Explica con qué se preparaba la «bebida de los dioses», cómo se tomaba, cómo sabía y qué propiedades tenía.</span>
         </div>
-        <textarea class="lined-area" rows="3" placeholder="Escribe aquí tu respuesta..."></textarea>
+        <textarea class="lined-area" id="b-1" rows="3" placeholder="Escribe aquí tu respuesta..."></textarea>
         <div class="solution-box">
           <strong>Solucionario:</strong> Se preparaba con agua y semillas de cacao, se tomaba fría, era amarga y tenía propiedades energéticas.
         </div>
@@ -823,10 +838,10 @@
           <span class="act-title">¿Qué novedades surgieron al consumir o preparar esa bebida? Escríbelas en orden.</span>
         </div>
         <div class="numbered-list-inputs">
-          <div class="num-row"><span>1.</span><input class="lined-input" type="text" placeholder="Primera novedad..." /></div>
-          <div class="num-row"><span>2.</span><input class="lined-input" type="text" placeholder="Segunda novedad..." /></div>
-          <div class="num-row"><span>3.</span><input class="lined-input" type="text" placeholder="Tercera novedad..." /></div>
-          <div class="num-row"><span>4.</span><input class="lined-input" type="text" placeholder="Cuarta novedad..." /></div>
+          <div class="num-row"><span>1.</span><input class="lined-input" id="b-2-1" type="text" placeholder="Primera novedad..." /></div>
+          <div class="num-row"><span>2.</span><input class="lined-input" id="b-2-2" type="text" placeholder="Segunda novedad..." /></div>
+          <div class="num-row"><span>3.</span><input class="lined-input" id="b-2-3" type="text" placeholder="Tercera novedad..." /></div>
+          <div class="num-row"><span>4.</span><input class="lined-input" id="b-2-4" type="text" placeholder="Cuarta novedad..." /></div>
         </div>
         <div class="solution-box">
           <strong>Solucionario:</strong><br>
@@ -843,9 +858,9 @@
           <span class="act-num">3</span>
           <span class="act-title">Escribe una afirmación verdadera sobre el texto.</span>
         </div>
-        <textarea class="lined-area" rows="2" placeholder="Escribe una afirmación verdadera basada en la lectura..."></textarea>
+        <textarea class="lined-area" id="b-3" rows="2" placeholder="Escribe una afirmación verdadera basada en la lectura..."></textarea>
         <div class="solution-box">
-          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Por ejemplo: «El cambio definitivo para preparar el chocolate actual fue sustituir el agua por leche» o «Aquella bebida daba mucha energía para realizar grandes esfuerzos sin agotarse».
+          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Ejemplo rellenado arriba: «El cambio definitivo para preparar el chocolate actual fue sustituir el agua por leche».
         </div>
       </div>
 
@@ -860,19 +875,19 @@
         <ul class="tilde-list">
           <li>
             <span class="tilde-original">• ¡Que calor hace aquí! ¿Quien quiere un helado?</span>
-            <input class="lined-input" type="text" value="¡Que calor hace aquí! ¿Quien quiere un helado?" />
+            <input class="lined-input" id="b-4-1" type="text" value="¡Que calor hace aquí! ¿Quien quiere un helado?" />
           </li>
           <li>
             <span class="tilde-original">• ¡Como has crecido! Estás tan alta como tu hermana.</span>
-            <input class="lined-input" type="text" value="¡Como has crecido! Estás tan alta como tu hermana." />
+            <input class="lined-input" id="b-4-2" type="text" value="¡Como has crecido! Estás tan alta como tu hermana." />
           </li>
           <li>
             <span class="tilde-original">• ¿Cuando iremos a la playa? Cuando vayamos, cogeré la gorra.</span>
-            <input class="lined-input" type="text" value="¿Cuando iremos a la playa? Cuando vayamos, cogeré la gorra." />
+            <input class="lined-input" id="b-4-3" type="text" value="¿Cuando iremos a la playa? Cuando vayamos, cogeré la gorra." />
           </li>
           <li>
             <span class="tilde-original">• ¡Cuanto te he echado de menos! Aún no me creo que hayas vuelto.</span>
-            <input class="lined-input" type="text" value="¡Cuanto te he echado de menos! Aún no me creo que hayas vuelto." />
+            <input class="lined-input" id="b-4-4" type="text" value="¡Cuanto te he echado de menos! Aún no me creo que hayas vuelto." />
           </li>
         </ul>
         <div class="solution-box">
@@ -903,28 +918,28 @@
             <tr>
               <td class="row-group" rowspan="2">SINGULAR</td>
               <td class="sub-group">Tónicos</td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
+              <td><input id="b-5-st1" type="text" placeholder="..." /></td>
+              <td><input id="b-5-st2" type="text" placeholder="..." /></td>
+              <td><input id="b-5-st3" type="text" placeholder="..." /></td>
             </tr>
             <tr>
               <td class="sub-group">Átonos</td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
+              <td><input id="b-5-sa1" type="text" placeholder="..." /></td>
+              <td><input id="b-5-sa2" type="text" placeholder="..." /></td>
+              <td><input id="b-5-sa3" type="text" placeholder="..." /></td>
             </tr>
             <tr>
               <td class="row-group" rowspan="2">PLURAL</td>
               <td class="sub-group">Tónicos</td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
+              <td><input id="b-5-pt1" type="text" placeholder="..." /></td>
+              <td><input id="b-5-pt2" type="text" placeholder="..." /></td>
+              <td><input id="b-5-pt3" type="text" placeholder="..." /></td>
             </tr>
             <tr>
               <td class="sub-group">Átonos</td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
-              <td><input type="text" placeholder="..." /></td>
+              <td><input id="b-5-pa1" type="text" placeholder="..." /></td>
+              <td><input id="b-5-pa2" type="text" placeholder="..." /></td>
+              <td><input id="b-5-pa3" type="text" placeholder="..." /></td>
             </tr>
           </tbody>
         </table>
@@ -946,17 +961,17 @@
         <div class="numbered-list-inputs">
           <div>
             <div style="font-weight:600; margin-bottom:4px;">• Que contenga dos pronombres átonos:</div>
-            <input class="lined-input" type="text" placeholder="Escribe tu oración..." />
+            <input class="lined-input" id="b-6-1" type="text" placeholder="Escribe tu oración..." />
           </div>
           <div>
             <div style="font-weight:600; margin-bottom:4px;">• Que contenga un pronombre tónico en plural y otro átono en singular:</div>
-            <input class="lined-input" type="text" placeholder="Escribe tu oración..." />
+            <input class="lined-input" id="b-6-2" type="text" placeholder="Escribe tu oración..." />
           </div>
         </div>
         <div class="solution-box">
           <strong>Solucionario (Respuesta modelo - R. M.):</strong><br>
-          • Dos pronombres átonos: <em>¿<strong>Me lo</strong> prestas un momento?</em> (Otras: <em><strong>Te la</strong> devolveré mañana.</em>)<br>
-          • Tónico en plural + átono en singular: <em><strong>Ellos te</strong> ayudarán con los deberes.</em> (Otras: <em><strong>Nosotros lo</strong> sabemos desde ayer.</em>)
+          • Dos pronombres átonos: <em>¿<strong>Me lo</strong> prestas un momento?</em><br>
+          • Tónico en plural + átono en singular: <em><strong>Ellos te</strong> ayudarán con los deberes.</em>
         </div>
       </div>
 
@@ -968,11 +983,11 @@
         </div>
         <div class="headline-choices">
           <label class="headline-option">
-            <input type="radio" name="headline-b" value="El templo del cacao, nueva chocolatería" onchange="updateHeadline('preview-b', this.value)" />
+            <input type="radio" id="b-7-rad1" name="headline-b" value="El templo del cacao, nueva chocolatería" onchange="updateHeadline('preview-b', this.value)" />
             <span>El templo del cacao, nueva chocolatería</span>
           </label>
           <label class="headline-option">
-            <input type="radio" name="headline-b" value="Gran éxito de la chocolatada solidaria" onchange="updateHeadline('preview-b', this.value)" />
+            <input type="radio" id="b-7-rad2" name="headline-b" value="Gran éxito de la chocolatada solidaria" onchange="updateHeadline('preview-b', this.value)" />
             <span>Gran éxito de la chocolatada solidaria</span>
           </label>
         </div>
@@ -982,10 +997,10 @@
             <span>ACTUALIDAD</span>
           </div>
           <div class="newspaper-headline-preview" id="preview-b">Elige un titular arriba...</div>
-          <textarea placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
+          <textarea id="b-7-text" placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
         </div>
         <div class="solution-box">
-          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Se valora que el texto tenga estructura de noticia, coherencia con el titular elegido y correcta ortografía y puntuación.
+          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Se ha rellenado un ejemplo de noticia arriba.
         </div>
       </div>
 
@@ -1077,7 +1092,7 @@
           <span class="act-num">1</span>
           <span class="act-title">Escribe tres características de la «bebida de los dioses» que la diferencien de nuestro actual chocolate a la taza.</span>
         </div>
-        <textarea class="lined-area" rows="3" placeholder="Escribe las tres diferencias..."></textarea>
+        <textarea class="lined-area" id="a-1" rows="3" placeholder="Escribe las tres diferencias..."></textarea>
         <div class="solution-box">
           <strong>Solucionario (R. M.):</strong> Era amarga, se tomaba fría y se preparaba con agua.
         </div>
@@ -1092,7 +1107,7 @@
         <div class="order-grid">
           <div class="order-card">
             <p>Se empezó a preparar con leche.</p>
-            <select aria-label="Orden 1">
+            <select id="a-2-1" aria-label="Orden 1">
               <option value="">-</option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -1102,7 +1117,7 @@
           </div>
           <div class="order-card">
             <p>Se le añadieron almendras y avellanas.</p>
-            <select aria-label="Orden 2">
+            <select id="a-2-2" aria-label="Orden 2">
               <option value="">-</option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -1112,7 +1127,7 @@
           </div>
           <div class="order-card">
             <p>Se empezó a tomar caliente y con azúcar.</p>
-            <select aria-label="Orden 3">
+            <select id="a-2-3" aria-label="Orden 3">
               <option value="">-</option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -1122,7 +1137,7 @@
           </div>
           <div class="order-card">
             <p>Se aromatizó con vainilla, canela o anises.</p>
-            <select aria-label="Orden 4">
+            <select id="a-2-4" aria-label="Orden 4">
               <option value="">-</option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -1142,7 +1157,7 @@
           <span class="act-num">3</span>
           <span class="act-title">Copia expresiones de los distintos párrafos que sirvan para ordenar los hechos en el tiempo.</span>
         </div>
-        <textarea class="lined-area" rows="2" placeholder="Escribe las expresiones temporales del texto..."></textarea>
+        <textarea class="lined-area" id="a-3" rows="2" placeholder="Escribe las expresiones temporales del texto..."></textarea>
         <div class="solution-box">
           <strong>Solucionario:</strong> <em>En un primer momento, posteriormente, más tarde, muchos años después.</em>
         </div>
@@ -1159,23 +1174,23 @@
         <div class="synonyms-grid">
           <div class="syn-row">
             <span class="syn-word">densa</span>
-            <input class="lined-input" type="text" placeholder="Fragmento del texto..." />
+            <input class="lined-input" id="a-4-1" type="text" placeholder="Fragmento del texto..." />
           </div>
           <div class="syn-row">
             <span class="syn-word">andar</span>
-            <input class="lined-input" type="text" placeholder="Fragmento del texto..." />
+            <input class="lined-input" id="a-4-2" type="text" placeholder="Fragmento del texto..." />
           </div>
           <div class="syn-row">
             <span class="syn-word">gustos</span>
-            <input class="lined-input" type="text" placeholder="Fragmento del texto..." />
+            <input class="lined-input" id="a-4-3" type="text" placeholder="Fragmento del texto..." />
           </div>
           <div class="syn-row">
             <span class="syn-word">obsequiados</span>
-            <input class="lined-input" type="text" placeholder="Fragmento del texto..." />
+            <input class="lined-input" id="a-4-4" type="text" placeholder="Fragmento del texto..." />
           </div>
           <div class="syn-row">
             <span class="syn-word">sabrosísima</span>
-            <input class="lined-input" type="text" placeholder="Fragmento del texto..." />
+            <input class="lined-input" id="a-4-5" type="text" placeholder="Fragmento del texto..." />
           </div>
         </div>
         <div class="solution-box">
@@ -1195,10 +1210,10 @@
           <span class="act-title">Escribe dos preguntas y dos exclamaciones relacionadas con el texto. Debes usar interrogativos y exclamativos.</span>
         </div>
         <div class="numbered-list-inputs">
-          <input class="lined-input" type="text" placeholder="Pregunta 1 (con tilde en el interrogativo)..." />
-          <input class="lined-input" type="text" placeholder="Pregunta 2 (con tilde en el interrogativo)..." />
-          <input class="lined-input" type="text" placeholder="Exclamación 1 (con tilde en el exclamativo)..." />
-          <input class="lined-input" type="text" placeholder="Exclamación 2 (con tilde en el exclamativo)..." />
+          <input class="lined-input" id="a-5-1" type="text" placeholder="Pregunta 1 (con tilde en el interrogativo)..." />
+          <input class="lined-input" id="a-5-2" type="text" placeholder="Pregunta 2 (con tilde en el interrogativo)..." />
+          <input class="lined-input" id="a-5-3" type="text" placeholder="Exclamación 1 (con tilde en el exclamativo)..." />
+          <input class="lined-input" id="a-5-4" type="text" placeholder="Exclamación 2 (con tilde en el exclamativo)..." />
         </div>
         <div class="solution-box">
           <strong>Solucionario (R. M.):</strong> ¿Quién inventaría el chocolate a la taza? ¿Cuándo empezó a venderse? ¡Qué amarga era la bebida de los dioses! ¡Cuántos tipos de chocolate hay!
@@ -1221,16 +1236,16 @@
 
         <div class="sentences-box" id="interactive-pronouns">
           <div class="interactive-sentence">
-            • <span class="word-token">Nos</span> <span class="word-token">enseñaron</span> <span class="word-token">unas</span> <span class="word-token">semillas</span> <span class="word-token">de</span> <span class="word-token">cacao.</span>
+            • <span class="word-token" data-sol="atonic">Nos</span> <span class="word-token">enseñaron</span> <span class="word-token">unas</span> <span class="word-token">semillas</span> <span class="word-token">de</span> <span class="word-token">cacao.</span>
           </div>
           <div class="interactive-sentence">
-            • <span class="word-token">Os</span> <span class="word-token">habéis</span> <span class="word-token">ido</span> <span class="word-token">antes</span> <span class="word-token">de</span> <span class="word-token">preparar</span><span class="word-token">la.</span>
+            • <span class="word-token" data-sol="atonic">Os</span> <span class="word-token">habéis</span> <span class="word-token">ido</span> <span class="word-token">antes</span> <span class="word-token">de</span> <span class="word-token">preparar</span><span class="word-token" data-sol="atonic">la.</span>
           </div>
           <div class="interactive-sentence">
-            • <span class="word-token">A</span> <span class="word-token">mí</span> <span class="word-token">me</span> <span class="word-token">las</span> <span class="word-token">trajeron</span> <span class="word-token">ellos</span> <span class="word-token">ayer.</span>
+            • <span class="word-token">A</span> <span class="word-token" data-sol="tonic">mí</span> <span class="word-token" data-sol="atonic">me</span> <span class="word-token" data-sol="atonic">las</span> <span class="word-token">trajeron</span> <span class="word-token" data-sol="tonic">ellos</span> <span class="word-token">ayer.</span>
           </div>
           <div class="interactive-sentence">
-            • <span class="word-token">Invíta</span><span class="word-token">los</span> <span class="word-token">si</span> <span class="word-token">tú</span> <span class="word-token">quieres.</span>
+            • <span class="word-token">Invíta</span><span class="word-token" data-sol="atonic">los</span> <span class="word-token">si</span> <span class="word-token" data-sol="tonic">tú</span> <span class="word-token">quieres.</span>
           </div>
         </div>
 
@@ -1244,9 +1259,9 @@
           </thead>
           <tbody>
             <tr>
-              <td><input type="text" placeholder="Escribe los de 1.ª persona..." /></td>
-              <td><input type="text" placeholder="Escribe los de 2.ª persona..." /></td>
-              <td><input type="text" placeholder="Escribe los de 3.ª persona..." /></td>
+              <td><input id="a-6-p1" type="text" placeholder="Escribe los de 1.ª persona..." /></td>
+              <td><input id="a-6-p2" type="text" placeholder="Escribe los de 2.ª persona..." /></td>
+              <td><input id="a-6-p3" type="text" placeholder="Escribe los de 3.ª persona..." /></td>
             </tr>
           </tbody>
         </table>
@@ -1267,11 +1282,11 @@
         </div>
         <div class="headline-choices">
           <label class="headline-option">
-            <input type="radio" name="headline-a" value="El templo del cacao, nueva chocolatería" onchange="updateHeadline('preview-a', this.value)" />
+            <input type="radio" id="a-7-rad1" name="headline-a" value="El templo del cacao, nueva chocolatería" onchange="updateHeadline('preview-a', this.value)" />
             <span>El templo del cacao, nueva chocolatería</span>
           </label>
           <label class="headline-option">
-            <input type="radio" name="headline-a" value="Gran éxito de la chocolatada solidaria" onchange="updateHeadline('preview-a', this.value)" />
+            <input type="radio" id="a-7-rad2" name="headline-a" value="Gran éxito de la chocolatada solidaria" onchange="updateHeadline('preview-a', this.value)" />
             <span>Gran éxito de la chocolatada solidaria</span>
           </label>
         </div>
@@ -1281,10 +1296,10 @@
             <span>ACTUALIDAD</span>
           </div>
           <div class="newspaper-headline-preview" id="preview-a">Elige un titular arriba...</div>
-          <textarea placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
+          <textarea id="a-7-text" placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
         </div>
         <div class="solution-box">
-          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Se valora que el texto tenga estructura de noticia, coherencia con el titular elegido y correcta ortografía y puntuación.
+          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Se ha rellenado un ejemplo de noticia arriba.
         </div>
       </div>
 
@@ -1297,6 +1312,62 @@
   </main>
 
   <script>
+    // Diccionario con todas las respuestas oficiales para rellenar al pulsar "Ver solucionario"
+    const officialSolutions = {
+      inputs: {
+        // Prueba B
+        'b-1': 'Se preparaba con agua y semillas de cacao, se tomaba fría, era amarga y tenía propiedades energéticas.',
+        'b-2-1': 'Tomarla caliente o a temperatura ambiente, y con azúcar.',
+        'b-2-2': 'Añadirle vainilla, canela o anises, y servirla batida.',
+        'b-2-3': 'Añadirle frutos secos triturados.',
+        'b-2-4': 'Utilizar leche en lugar de agua en la preparación.',
+        'b-3': 'El cambio definitivo para preparar el chocolate actual fue sustituir el agua por leche.',
+        'b-4-1': '¡Qué calor hace aquí! ¿Quién quiere un helado?',
+        'b-4-2': '¡Cómo has crecido! Estás tan alta como tu hermana.',
+        'b-4-3': '¿Cuándo iremos a la playa? Cuando vayamos, cogeré la gorra.',
+        'b-4-4': '¡Cuánto te he echado de menos! Aún no me creo que hayas vuelto.',
+        'b-5-st1': 'yo, mí, conmigo',
+        'b-5-st2': 'tú, ti, contigo, usted',
+        'b-5-st3': 'él, ella, ello, sí, consigo',
+        'b-5-sa1': 'me',
+        'b-5-sa2': 'te',
+        'b-5-sa3': 'lo, la, le, se',
+        'b-5-pt1': 'nosotros, nosotras',
+        'b-5-pt2': 'vosotros, vosotras, ustedes',
+        'b-5-pt3': 'ellos, ellas, sí, consigo',
+        'b-5-pa1': 'nos',
+        'b-5-pa2': 'os',
+        'b-5-pa3': 'los, las, les, se',
+        'b-6-1': '¿Me lo prestas un momento?',
+        'b-6-2': 'Ellos te ayudarán con los deberes.',
+        'b-7-text': 'Ayer por la tarde se inauguró en el centro de la ciudad «El templo del cacao», una nueva chocolatería artesanal. Decenas de vecinos y familias acudieron a probar sus chocolates calientes con almendras, canela y vainilla, elaborados siguiendo la receta tradicional.',
+
+        // Prueba A
+        'a-1': 'Era amarga, se tomaba fría y se preparaba con agua.',
+        'a-2-1': '4',
+        'a-2-2': '3',
+        'a-2-3': '1',
+        'a-2-4': '2',
+        'a-3': 'En un primer momento, posteriormente, más tarde, muchos años después.',
+        'a-4-1': 'Esta bebida, amarga y espesa',
+        'a-4-2': 'se podía caminar una larga jornada',
+        'a-4-3': 'para adaptarla a los paladares más exigentes',
+        'a-4-4': 'eran agasajados por los indígenas',
+        'a-4-5': 'una riquísima bebida espumosa',
+        'a-5-1': '¿Quién inventaría el chocolate a la taza?',
+        'a-5-2': '¿Cuándo empezó a venderse?',
+        'a-5-3': '¡Qué amarga era la bebida de los dioses!',
+        'a-5-4': '¡Cuántos tipos de chocolate hay!',
+        'a-6-p1': 'nos, mí, me',
+        'a-6-p2': 'os, tú',
+        'a-6-p3': 'las, ellos, la, los',
+        'a-7-text': 'El pasado sábado el colegio celebró una gran chocolatada solidaria en el patio principal. Más de trescientos asistentes disfrutaron de chocolate caliente con churros y lograron recaudar fondos para ayudar a las familias más necesitadas del barrio.'
+      }
+    };
+
+    // Memoria temporal para guardar lo que haya escrito el alumno antes de abrir el solucionario
+    let savedUserState = null;
+
     // Cambiar entre Prueba B y Prueba A
     function switchTest(targetId) {
       document.querySelectorAll('.test-section').forEach(sec => {
@@ -1308,12 +1379,79 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Mostrar u ocultar el solucionario
+    // Mostrar u ocultar el solucionario y autorrellenar todos los ejercicios
     function toggleSolutions() {
       const isShowing = document.body.classList.toggle('show-solutions');
       const btn = document.getElementById('toggle-sol-btn');
       btn.classList.toggle('active', isShowing);
       btn.textContent = isShowing ? '🙈 Ocultar solucionario' : '👁️ Ver solucionario';
+
+      if (isShowing) {
+        // 1. Guardar estado actual del alumno
+        savedUserState = {
+          fields: {},
+          radios: {
+            b1: document.getElementById('b-7-rad1').checked,
+            b2: document.getElementById('b-7-rad2').checked,
+            a1: document.getElementById('a-7-rad1').checked,
+            a2: document.getElementById('a-7-rad2').checked
+          },
+          previews: {
+            b: document.getElementById('preview-b').textContent,
+            a: document.getElementById('preview-a').textContent
+          },
+          tokens: Array.from(document.querySelectorAll('.word-token')).map(tok => ({
+            tonic: tok.classList.contains('tonic'),
+            atonic: tok.classList.contains('atonic')
+          }))
+        };
+
+        // 2. Rellenar todos los inputs, textareas y selects con las respuestas oficiales
+        for (const [id, val] of Object.entries(officialSolutions.inputs)) {
+          const el = document.getElementById(id);
+          if (el) {
+            savedUserState.fields[id] = el.value;
+            el.value = val;
+          }
+        }
+
+        // 3. Marcar automáticamente los pronombres tónicos (azul) y átonos (rojo) en Prueba A
+        document.querySelectorAll('.word-token').forEach(tok => {
+          tok.classList.remove('tonic', 'atonic');
+          if (tok.dataset.sol === 'tonic') tok.classList.add('tonic');
+          if (tok.dataset.sol === 'atonic') tok.classList.add('atonic');
+        });
+
+        // 4. Seleccionar titular en ejercicio 7 de ambas pruebas
+        document.getElementById('b-7-rad1').checked = true;
+        updateHeadline('preview-b', document.getElementById('b-7-rad1').value);
+
+        document.getElementById('a-7-rad2').checked = true;
+        updateHeadline('preview-a', document.getElementById('a-7-rad2').value);
+
+      } else if (savedUserState) {
+        // Restaurar lo que tenía escrito el alumno
+        for (const [id, val] of Object.entries(savedUserState.fields)) {
+          const el = document.getElementById(id);
+          if (el) el.value = val;
+        }
+
+        document.getElementById('b-7-rad1').checked = savedUserState.radios.b1;
+        document.getElementById('b-7-rad2').checked = savedUserState.radios.b2;
+        document.getElementById('a-7-rad1').checked = savedUserState.radios.a1;
+        document.getElementById('a-7-rad2').checked = savedUserState.radios.a2;
+
+        document.getElementById('preview-b').textContent = savedUserState.previews.b;
+        document.getElementById('preview-a').textContent = savedUserState.previews.a;
+
+        const tokens = document.querySelectorAll('.word-token');
+        savedUserState.tokens.forEach((state, idx) => {
+          if (tokens[idx]) {
+            tokens[idx].classList.toggle('tonic', state.tonic);
+            tokens[idx].classList.toggle('atonic', state.atonic);
+          }
+        });
+      }
     }
 
     // Actualizar titular en el recuadro de noticia
@@ -1337,6 +1475,15 @@
 
     // Limpiar respuestas de la prueba activa
     function clearCurrentTest() {
+      // Si estaba el solucionario abierto, lo cerramos primero para limpiar en limpio
+      if (document.body.classList.contains('show-solutions')) {
+        document.body.classList.remove('show-solutions');
+        const btn = document.getElementById('toggle-sol-btn');
+        btn.classList.remove('active');
+        btn.textContent = '👁️ Ver solucionario';
+      }
+      savedUserState = null;
+
       const activeSection = document.querySelector('.test-section.active');
       if (!activeSection) return;
 
