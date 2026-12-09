@@ -704,26 +704,6 @@
         grid-template-columns: 1fr;
       }
     }
-
-    /* Impresión limpia */
-    @media print {
-      body {
-        background: #fff;
-        padding: 0;
-      }
-      .toolbar {
-        display: none;
-      }
-      .sheet {
-        box-shadow: none;
-        padding: 10px 16px;
-        max-width: 100%;
-      }
-      textarea.lined-area,
-      input.lined-input {
-        background: #fff !important;
-      }
-    }
   </style>
 </head>
 <body>
@@ -731,13 +711,12 @@
   <!-- Barra de navegación entre Prueba B y Prueba A -->
   <div class="toolbar">
     <div class="tabs">
-      <button class="tab-btn active" data-target="prueba-b" onclick="switchTest('prueba-b')">Prueba B (Págs. 1-2)</button>
-      <button class="tab-btn" data-target="prueba-a" onclick="switchTest('prueba-a')">Prueba A (Págs. 3-4)</button>
+      <button class="tab-btn active" data-target="prueba-b" onclick="switchTest('prueba-b')">Nivel Fácil</button>
+      <button class="tab-btn" data-target="prueba-a" onclick="switchTest('prueba-a')">Nivel Difícil</button>
     </div>
     <div class="actions">
       <button class="action-btn check" id="toggle-sol-btn" onclick="toggleSolutions()">👁️ Ver solucionario</button>
       <button class="action-btn" onclick="clearCurrentTest()">🗑️ Limpiar respuestas</button>
-      <button class="action-btn" onclick="window.print()">🖨️ Imprimir / PDF</button>
     </div>
   </div>
 
@@ -748,8 +727,7 @@
       <header class="sheet-header">
         <div class="unit-badge">4</div>
         <div class="header-top-row">
-          <h1 class="eval-title">Prueba de evaluación</h1>
-          <span class="prueba-tag">PRUEBA B</span>
+          <h1 class="eval-title">Suerte Enani - TK!</h1>
         </div>
       </header>
 
@@ -860,7 +838,7 @@
         </div>
         <textarea class="lined-area" id="b-3" rows="2" placeholder="Escribe una afirmación verdadera basada en la lectura..."></textarea>
         <div class="solution-box">
-          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Ejemplo rellenado arriba: «El cambio definitivo para preparar el chocolate actual fue sustituir el agua por leche».
+          <strong>Ejemplo de respuesta (6.º Primaria):</strong> «Los indígenas tomaban esa bebida fría y servía para tener mucha energía sin comer nada más».
         </div>
       </div>
 
@@ -969,7 +947,7 @@
           </div>
         </div>
         <div class="solution-box">
-          <strong>Solucionario (Respuesta modelo - R. M.):</strong><br>
+          <strong>Ejemplo de respuesta (6.º Primaria):</strong><br>
           • Dos pronombres átonos: <em>¿<strong>Me lo</strong> prestas un momento?</em><br>
           • Tónico en plural + átono en singular: <em><strong>Ellos te</strong> ayudarán con los deberes.</em>
         </div>
@@ -1000,7 +978,7 @@
           <textarea id="b-7-text" placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
         </div>
         <div class="solution-box">
-          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Se ha rellenado un ejemplo de noticia arriba.
+          <strong>Ejemplo de noticia (6.º Primaria):</strong> Se ha rellenado arriba una noticia sencilla contando qué se ha abierto, cuándo, dónde y qué ofrecieron el día de la inauguración.
         </div>
       </div>
 
@@ -1016,8 +994,7 @@
       <header class="sheet-header">
         <div class="unit-badge">4</div>
         <div class="header-top-row">
-          <h1 class="eval-title">Prueba de evaluación</h1>
-          <span class="prueba-tag">PRUEBA A</span>
+          <h1 class="eval-title">Suerte Enani - TK!</h1>
         </div>
       </header>
 
@@ -1094,7 +1071,7 @@
         </div>
         <textarea class="lined-area" id="a-1" rows="3" placeholder="Escribe las tres diferencias..."></textarea>
         <div class="solution-box">
-          <strong>Solucionario (R. M.):</strong> Era amarga, se tomaba fría y se preparaba con agua.
+          <strong>Ejemplo de respuesta (6.º Primaria):</strong> Que era amarga, que se tomaba fría y que se hacía con agua en vez de leche.
         </div>
       </div>
 
@@ -1216,7 +1193,7 @@
           <input class="lined-input" id="a-5-4" type="text" placeholder="Exclamación 2 (con tilde en el exclamativo)..." />
         </div>
         <div class="solution-box">
-          <strong>Solucionario (R. M.):</strong> ¿Quién inventaría el chocolate a la taza? ¿Cuándo empezó a venderse? ¡Qué amarga era la bebida de los dioses! ¡Cuántos tipos de chocolate hay!
+          <strong>Ejemplo de respuesta (6.º Primaria):</strong> ¿De dónde sacaban las semillas de cacao? ¿Por qué le añadieron azúcar y vainilla? ¡Qué buen invento fue echarle leche! ¡Cómo les gustaba esta bebida en Europa!
         </div>
       </div>
 
@@ -1299,7 +1276,7 @@
           <textarea id="a-7-text" placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
         </div>
         <div class="solution-box">
-          <strong>Solucionario:</strong> <em>Respuesta libre (R. L.)</em>. Se ha rellenado un ejemplo de noticia arriba.
+          <strong>Ejemplo de noticia (6.º Primaria):</strong> Se ha rellenado arriba una noticia sencilla contando qué pasó en el colegio, quiénes fueron, cuándo se celebró y para qué se recaudó el dinero.
         </div>
       </div>
 
@@ -1312,7 +1289,7 @@
   </main>
 
   <script>
-    // Diccionario con todas las respuestas oficiales para rellenar al pulsar "Ver solucionario"
+    // Respuestas para rellenar al pulsar "Ver solucionario"
     const officialSolutions = {
       inputs: {
         // Prueba B
@@ -1321,7 +1298,7 @@
         'b-2-2': 'Añadirle vainilla, canela o anises, y servirla batida.',
         'b-2-3': 'Añadirle frutos secos triturados.',
         'b-2-4': 'Utilizar leche en lugar de agua en la preparación.',
-        'b-3': 'El cambio definitivo para preparar el chocolate actual fue sustituir el agua por leche.',
+        'b-3': 'Los indígenas tomaban esa bebida fría y servía para tener mucha energía sin comer nada más.',
         'b-4-1': '¡Qué calor hace aquí! ¿Quién quiere un helado?',
         'b-4-2': '¡Cómo has crecido! Estás tan alta como tu hermana.',
         'b-4-3': '¿Cuándo iremos a la playa? Cuando vayamos, cogeré la gorra.',
@@ -1340,10 +1317,10 @@
         'b-5-pa3': 'los, las, les, se',
         'b-6-1': '¿Me lo prestas un momento?',
         'b-6-2': 'Ellos te ayudarán con los deberes.',
-        'b-7-text': 'Ayer por la tarde se inauguró en el centro de la ciudad «El templo del cacao», una nueva chocolatería artesanal. Decenas de vecinos y familias acudieron a probar sus chocolates calientes con almendras, canela y vainilla, elaborados siguiendo la receta tradicional.',
+        'b-7-text': 'El viernes pasado abrieron en mi barrio una chocolatería nueva llamada «El templo del cacao». Muchos niños y padres fueron a merendar porque el primer día invitaban a un vaso de chocolate caliente con almendras y churros.',
 
         // Prueba A
-        'a-1': 'Era amarga, se tomaba fría y se preparaba con agua.',
+        'a-1': 'Que era amarga, que se tomaba fría y que se hacía con agua en vez de leche.',
         'a-2-1': '4',
         'a-2-2': '3',
         'a-2-3': '1',
@@ -1354,14 +1331,14 @@
         'a-4-3': 'para adaptarla a los paladares más exigentes',
         'a-4-4': 'eran agasajados por los indígenas',
         'a-4-5': 'una riquísima bebida espumosa',
-        'a-5-1': '¿Quién inventaría el chocolate a la taza?',
-        'a-5-2': '¿Cuándo empezó a venderse?',
-        'a-5-3': '¡Qué amarga era la bebida de los dioses!',
-        'a-5-4': '¡Cuántos tipos de chocolate hay!',
+        'a-5-1': '¿De dónde sacaban las semillas de cacao?',
+        'a-5-2': '¿Por qué le añadieron azúcar y vainilla?',
+        'a-5-3': '¡Qué buen invento fue echarle leche!',
+        'a-5-4': '¡Cómo les gustaba esta bebida en Europa!',
         'a-6-p1': 'nos, mí, me',
         'a-6-p2': 'os, tú',
         'a-6-p3': 'las, ellos, la, los',
-        'a-7-text': 'El pasado sábado el colegio celebró una gran chocolatada solidaria en el patio principal. Más de trescientos asistentes disfrutaron de chocolate caliente con churros y lograron recaudar fondos para ayudar a las familias más necesitadas del barrio.'
+        'a-7-text': 'El sábado por la mañana se celebró en el patio del colegio una chocolatada solidaria. Vinieron más de doscientas personas entre alumnos, profesores y familias, y con lo que se recaudó se comprarán libros y material escolar para los niños que lo necesitan.'
       }
     };
 
@@ -1387,7 +1364,6 @@
       btn.textContent = isShowing ? '🙈 Ocultar solucionario' : '👁️ Ver solucionario';
 
       if (isShowing) {
-        // 1. Guardar estado actual del alumno
         savedUserState = {
           fields: {},
           radios: {
@@ -1406,7 +1382,6 @@
           }))
         };
 
-        // 2. Rellenar todos los inputs, textareas y selects con las respuestas oficiales
         for (const [id, val] of Object.entries(officialSolutions.inputs)) {
           const el = document.getElementById(id);
           if (el) {
@@ -1415,14 +1390,12 @@
           }
         }
 
-        // 3. Marcar automáticamente los pronombres tónicos (azul) y átonos (rojo) en Prueba A
         document.querySelectorAll('.word-token').forEach(tok => {
           tok.classList.remove('tonic', 'atonic');
           if (tok.dataset.sol === 'tonic') tok.classList.add('tonic');
           if (tok.dataset.sol === 'atonic') tok.classList.add('atonic');
         });
 
-        // 4. Seleccionar titular en ejercicio 7 de ambas pruebas
         document.getElementById('b-7-rad1').checked = true;
         updateHeadline('preview-b', document.getElementById('b-7-rad1').value);
 
@@ -1430,7 +1403,6 @@
         updateHeadline('preview-a', document.getElementById('a-7-rad2').value);
 
       } else if (savedUserState) {
-        // Restaurar lo que tenía escrito el alumno
         for (const [id, val] of Object.entries(savedUserState.fields)) {
           const el = document.getElementById(id);
           if (el) el.value = val;
@@ -1475,7 +1447,6 @@
 
     // Limpiar respuestas de la prueba activa
     function clearCurrentTest() {
-      // Si estaba el solucionario abierto, lo cerramos primero para limpiar en limpio
       if (document.body.classList.contains('show-solutions')) {
         document.body.classList.remove('show-solutions');
         const btn = document.getElementById('toggle-sol-btn');
@@ -1491,25 +1462,21 @@
       activeSection.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
       activeSection.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
 
-      // Restaurar inputs normales excepto los de tildes que traen frase base
       activeSection.querySelectorAll('input[type="text"]').forEach(inp => {
         if (!inp.closest('.tilde-list')) {
           inp.value = '';
         }
       });
 
-      // Restaurar frases de tildes
       activeSection.querySelectorAll('.tilde-list li').forEach(li => {
         const orig = li.querySelector('.tilde-original').textContent.replace(/^•\s*/, '');
         li.querySelector('input').value = orig;
       });
 
-      // Quitar círculos de pronombres
       activeSection.querySelectorAll('.word-token').forEach(tok => {
         tok.classList.remove('tonic', 'atonic');
       });
 
-      // Resetear vista previa de titular
       const preview = activeSection.querySelector('.newspaper-headline-preview');
       if (preview) preview.textContent = 'Elige un titular arriba...';
     }
