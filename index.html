@@ -134,12 +134,12 @@
       display: block;
     }
 
-    /* Cabecera de ficha */
+    /* Cabecera de ficha sin nombre ni fecha */
     .sheet-header {
       display: grid;
-      grid-template-columns: 58px 1fr;
+      grid-template-columns: 52px 1fr;
       gap: 16px;
-      align-items: start;
+      align-items: center;
       border-bottom: 2px solid var(--primary);
       padding-bottom: 14px;
       margin-bottom: 22px;
@@ -150,19 +150,13 @@
       color: #fff;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 30px;
-      height: 58px;
+      font-size: 28px;
+      height: 52px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 3px 0 #a83722;
-    }
-
-    .header-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
     }
 
     .header-top-row {
@@ -176,7 +170,7 @@
     .eval-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 20px;
+      font-size: 21px;
       color: var(--primary);
       letter-spacing: -0.3px;
       margin: 0;
@@ -187,43 +181,11 @@
       font-weight: 800;
       font-size: 13px;
       letter-spacing: 0.8px;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 20px;
       background: var(--primary-soft);
       color: var(--primary);
       border: 1.5px solid var(--primary);
-    }
-
-    .student-fields {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 18px;
-    }
-
-    .field-group {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .field-group input {
-      flex: 1;
-      border: none;
-      border-bottom: 1.5px dotted var(--line);
-      font-family: 'Source Sans 3', sans-serif;
-      font-size: 16px;
-      color: var(--ink);
-      padding: 2px 4px;
-      background: transparent;
-      outline: none;
-    }
-
-    .field-group input:focus {
-      border-bottom-color: var(--primary);
     }
 
     /* Bloque de lectura + ilustración */
@@ -717,9 +679,6 @@
         max-width: 220px;
         margin: 0 auto;
       }
-      .student-fields {
-        grid-template-columns: 1fr;
-      }
       .order-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -758,7 +717,7 @@
   <div class="toolbar">
     <div class="tabs">
       <button class="tab-btn active" data-target="prueba-b" onclick="switchTest('prueba-b')">Nivel Fácil</button>
-      <button class="tab-btn" data-target="prueba-a" onclick="switchTest('prueba-a')">Nivel Difícill</button>
+      <button class="tab-btn" data-target="prueba-a" onclick="switchTest('prueba-a')">Nivel difícil</button>
     </div>
     <div class="actions">
       <button class="action-btn check" id="toggle-sol-btn" onclick="toggleSolutions()">👁️ Ver solucionario</button>
@@ -773,24 +732,16 @@
     <section id="prueba-b" class="test-section active">
       <header class="sheet-header">
         <div class="unit-badge">4</div>
-        <div class="header-meta">
-          <div class="header-top-row">
-            <h1 class="eval-title">Prueba de evaluación</h1>
-            <span class="prueba-tag">PRUEBA B</span>
-          </div>
-          <div class="student-fields">
-            <label class="field-group">NOMBRE <input type="text" placeholder="Escribe tu nombre y apellidos" /></label>
-            <label class="field-group">FECHA <input type="text" placeholder="___ / ___ / 202_" /></label>
-          </div>
+        <div class="header-top-row">
+          <h1 class="eval-title">Suerte enani ! tk</h1>
+          <span class="prueba-tag">PRUEBA B</span>
         </div>
       </header>
 
       <!-- Lectura -->
       <div class="reading-wrapper">
         <div class="illustration-box" aria-hidden="true">
-          <!-- Ilustración vectorial de jarra y taza de chocolate sobre cuadrícula -->
           <svg width="150" height="270" viewBox="0 0 160 290" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Sombra rayada -->
             <g stroke="#64748b" stroke-width="1.2">
               <line x1="115" y1="145" x2="148" y2="145"/>
               <line x1="115" y1="150" x2="148" y2="150"/>
@@ -804,46 +755,36 @@
               <line x1="88" y1="265" x2="132" y2="265"/>
               <line x1="78" y1="270" x2="124" y2="270"/>
             </g>
-            <!-- Asa de la jarra -->
             <path d="M54 68 C22 68, 22 128, 56 128" stroke="#1e293b" stroke-width="11" stroke-linecap="round" fill="none"/>
             <path d="M54 68 C22 68, 22 128, 56 128" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none"/>
-            <!-- Cuerpo de la jarra -->
             <polygon points="48,48 134,48 124,168 58,168" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
-            <!-- Cruz decorativa en la jarra -->
             <g fill="#94a3b8" font-size="9" font-family="monospace">
               <text x="65" y="115">+</text><text x="85" y="115">+</text><text x="105" y="115">+</text>
               <text x="65" y="132">+</text><text x="85" y="132">+</text><text x="105" y="132">+</text>
               <text x="67" y="149">+</text><text x="85" y="149">+</text><text x="103" y="149">+</text>
             </g>
-            <!-- Boca superior de la jarra y pico -->
             <circle cx="91" cy="48" r="43" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
             <polygon points="133,42 145,48 133,54" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
             <circle cx="91" cy="48" r="36" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
-            <!-- Chocolate dentro de la jarra -->
             <path d="M57 58 A 35 35 0 0 0 125 58 A 40 24 0 0 0 57 58 Z" fill="#111827"/>
             <ellipse cx="91" cy="36" rx="11" ry="6" fill="#64748b" opacity="0.55"/>
             <circle cx="114" cy="58" r="3.5" fill="#ffffff"/>
             <circle cx="105" cy="64" r="1.8" fill="#ffffff"/>
 
-            <!-- Plato inferior -->
             <circle cx="74" cy="222" r="48" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
             <circle cx="74" cy="222" r="41" fill="none" stroke="#1e293b" stroke-width="1.2"/>
-            <!-- Asa de la taza -->
             <path d="M104 185 C124 185, 124 218, 102 218" stroke="#1e293b" stroke-width="8" stroke-linecap="round" fill="none"/>
             <path d="M104 185 C124 185, 124 218, 102 218" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none"/>
-            <!-- Cuerpo de la taza -->
             <polygon points="42,175 106,175 98,236 50,236" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
             <g fill="#94a3b8" font-size="8" font-family="monospace">
               <text x="56" y="216">+</text><text x="72" y="216">+</text><text x="88" y="216">+</text>
               <text x="58" y="229">+</text><text x="72" y="229">+</text><text x="86" y="229">+</text>
             </g>
-            <!-- Boca de la taza y chocolate -->
             <circle cx="74" cy="175" r="32" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
             <circle cx="74" cy="175" r="25" fill="#111827"/>
             <ellipse cx="74" cy="157" rx="8" ry="4.5" fill="#64748b" opacity="0.6"/>
             <circle cx="88" cy="176" r="3" fill="#ffffff"/>
             <circle cx="71" cy="186" r="1.6" fill="#ffffff"/>
-            <!-- Cucharilla -->
             <rect x="44" y="254" width="76" height="5" rx="2.5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
             <ellipse cx="34" cy="256.5" rx="14" ry="10" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
           </svg>
@@ -1059,15 +1000,9 @@
     <section id="prueba-a" class="test-section">
       <header class="sheet-header">
         <div class="unit-badge">4</div>
-        <div class="header-meta">
-          <div class="header-top-row">
-            <h1 class="eval-title">Prueba de evaluación</h1>
-            <span class="prueba-tag">PRUEBA A</span>
-          </div>
-          <div class="student-fields">
-            <label class="field-group">NOMBRE <input type="text" placeholder="Escribe tu nombre y apellidos" /></label>
-            <label class="field-group">FECHA <input type="text" placeholder="___ / ___ / 202_" /></label>
-          </div>
+        <div class="header-top-row">
+          <h1 class="eval-title">Prueba de evaluación</h1>
+          <span class="prueba-tag">PRUEBA A</span>
         </div>
       </header>
 
