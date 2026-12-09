@@ -33,7 +33,7 @@
 
     body {
       margin: 0;
-      padding: 20px 12px 60px;
+      padding: 16px 10px 60px;
       background: var(--bg);
       color: var(--ink);
       font-family: 'Source Sans 3', system-ui, -apple-system, sans-serif;
@@ -44,10 +44,10 @@
     /* Barra superior de control */
     .toolbar {
       max-width: 860px;
-      margin: 0 auto 18px;
+      margin: 0 auto 16px;
       background: #fff;
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       display: flex;
       flex-wrap: wrap;
@@ -55,7 +55,7 @@
       justify-content: space-between;
       gap: 10px;
       position: sticky;
-      top: 10px;
+      top: 8px;
       z-index: 20;
     }
 
@@ -68,7 +68,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 14px;
-      padding: 9px 18px;
+      padding: 9px 16px;
       border-radius: 8px;
       border: 2px solid var(--border);
       background: #fff;
@@ -123,9 +123,9 @@
       max-width: 860px;
       margin: 0 auto;
       background: var(--paper);
-      border-radius: 4px;
+      border-radius: 6px;
       box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
-      padding: 36px 42px 44px;
+      padding: 32px 38px 42px;
       position: relative;
     }
 
@@ -141,7 +141,7 @@
     .sheet-header {
       display: grid;
       grid-template-columns: 52px 1fr;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
       border-bottom: 2px solid var(--primary);
       padding-bottom: 14px;
@@ -173,7 +173,7 @@
     .eval-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 21px;
+      font-size: 20px;
       color: var(--primary);
       letter-spacing: -0.3px;
       margin: 0;
@@ -183,7 +183,7 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
       font-size: 13px;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       padding: 5px 14px;
       border-radius: 20px;
       background: var(--primary-soft);
@@ -313,7 +313,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-left: 14px;
+      padding-left: 10px;
     }
 
     .num-row {
@@ -328,9 +328,9 @@
       min-width: 20px;
     }
 
-    /* Separador de página (Página 2 / Página 4) */
+    /* Separador de página */
     .page-divider {
-      margin: 34px 0 28px;
+      margin: 32px 0 26px;
       border-top: 2px dashed #d5dce4;
       position: relative;
       text-align: center;
@@ -349,10 +349,10 @@
       letter-spacing: 0.6px;
     }
 
-    /* Tildes Prueba B ej 4 */
+    /* Tildes Nivel Fácil ej 4 */
     .tilde-list {
       list-style: none;
-      padding: 0 0 0 14px;
+      padding: 0 0 0 10px;
       margin: 0;
       display: flex;
       flex-direction: column;
@@ -370,63 +370,78 @@
       font-size: 15px;
     }
 
-    /* Tablas de pronombres */
+    /* Tablas de pronombres adaptadas a cualquier pantalla sin cortes */
+    .table-wrapper {
+      width: 100%;
+      margin-top: 8px;
+    }
+
     table.ficha-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 8px;
-      font-size: 15px;
+      table-layout: fixed;
+      font-size: 14.5px;
     }
 
     table.ficha-table th,
     table.ficha-table td {
       border: 1.5px solid #9aa5b1;
-      padding: 8px 10px;
+      padding: 6px 5px;
       text-align: center;
+      vertical-align: middle;
+      word-wrap: break-word;
     }
 
     table.ficha-table th {
       background: var(--primary-soft);
       color: var(--primary);
       font-family: 'Montserrat', sans-serif;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
+      line-height: 1.25;
     }
 
     table.ficha-table td.row-group {
       background: #f4f6f8;
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--ink);
-      width: 110px;
+      width: 76px;
+      padding: 4px 2px;
     }
 
     table.ficha-table td.sub-group {
       background: #fafbfc;
       font-weight: 700;
-      font-size: 14px;
-      width: 90px;
+      font-size: 13px;
+      width: 62px;
+      padding: 4px 3px;
     }
 
-    table.ficha-table input {
+    table.ficha-table textarea.cell-area {
       width: 100%;
+      min-height: 44px;
       border: none;
+      resize: none;
+      overflow: hidden;
       text-align: center;
       font-family: 'Source Sans 3', sans-serif;
-      font-size: 15px;
+      font-size: 14px;
+      line-height: 1.3;
       color: #0f2942;
       background: transparent;
-      padding: 4px;
+      padding: 4px 2px;
+      display: block;
     }
 
-    table.ficha-table input:focus {
+    table.ficha-table textarea.cell-area:focus {
       outline: none;
       background: #f0f7ff;
       border-radius: 4px;
     }
 
-    /* Ordenar novedades Prueba A ej 2 */
+    /* Ordenar novedades Nivel Difícil ej 2 */
     .order-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -467,12 +482,12 @@
       cursor: pointer;
     }
 
-    /* Sinónimos Prueba A ej 4 */
+    /* Sinónimos Nivel Difícil ej 4 */
     .synonyms-grid {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      padding-left: 14px;
+      padding-left: 10px;
     }
 
     .syn-row {
@@ -492,12 +507,12 @@
       font-size: 15px;
     }
 
-    /* Pronombres interactivos Prueba A ej 6 */
+    /* Pronombres interactivos Nivel Difícil ej 6 */
     .legend-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -576,7 +591,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin: 10px 0 14px 14px;
+      margin: 10px 0 14px 10px;
     }
 
     .headline-option {
@@ -600,7 +615,7 @@
       border-radius: 6px;
       background: #fffdf9;
       padding: 16px 18px;
-      margin-left: 14px;
+      margin-left: 10px;
     }
 
     .newspaper-masthead {
@@ -641,34 +656,13 @@
     /* Estilo visual cuando se rellena automáticamente en modo solucionario */
     body.show-solutions textarea.lined-area,
     body.show-solutions input.lined-input,
-    body.show-solutions table.ficha-table input,
+    body.show-solutions table.ficha-table textarea.cell-area,
     body.show-solutions .order-card select,
     body.show-solutions .newspaper-box textarea {
       background: var(--solution-bg) !important;
       border-color: #4ade80 !important;
       color: #14532d !important;
       font-weight: 600;
-    }
-
-    /* Caja de solucionario */
-    .solution-box {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 14px;
-      background: var(--solution-bg);
-      border: 1px solid var(--solution-border);
-      border-left: 4px solid #16a34a;
-      border-radius: 6px;
-      color: var(--solution-text);
-      font-size: 14.5px;
-    }
-
-    body.show-solutions .solution-box {
-      display: block;
-    }
-
-    .solution-box strong {
-      color: #14532d;
     }
 
     /* Pie de página estilo Santillana */
@@ -682,16 +676,16 @@
       color: #64748b;
     }
 
-    /* Responsive */
+    /* Responsive móvil */
     @media (max-width: 720px) {
       .sheet {
-        padding: 22px 18px 30px;
+        padding: 18px 12px 28px;
       }
       .reading-wrapper {
         grid-template-columns: 1fr;
       }
       .illustration-box {
-        max-width: 220px;
+        max-width: 210px;
         margin: 0 auto;
       }
       .order-grid {
@@ -703,16 +697,41 @@
       .syn-row {
         grid-template-columns: 1fr;
       }
+      .numbered-list-inputs,
+      .tilde-list,
+      .synonyms-grid,
+      .headline-choices,
+      .newspaper-box {
+        padding-left: 0;
+        margin-left: 0;
+      }
+      table.ficha-table th {
+        font-size: 10px;
+        padding: 5px 2px;
+      }
+      table.ficha-table td.row-group {
+        width: 58px;
+        font-size: 9.5px;
+      }
+      table.ficha-table td.sub-group {
+        width: 48px;
+        font-size: 11.5px;
+      }
+      table.ficha-table textarea.cell-area {
+        font-size: 13px;
+        min-height: 54px;
+        padding: 3px 1px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Barra de navegación entre Prueba B y Prueba A -->
+  <!-- Barra de navegación entre Nivel Fácil y Nivel Difícil -->
   <div class="toolbar">
     <div class="tabs">
-      <button class="tab-btn active" data-target="prueba-b" onclick="switchTest('prueba-b')">Nivel Fácil</button>
-      <button class="tab-btn" data-target="prueba-a" onclick="switchTest('prueba-a')">Nivel Difícil</button>
+      <button class="tab-btn active" data-target="nivel-facil" onclick="switchTest('nivel-facil')">Nivel Fácil</button>
+      <button class="tab-btn" data-target="nivel-dificil" onclick="switchTest('nivel-dificil')">Nivel Difícil</button>
     </div>
     <div class="actions">
       <button class="action-btn check" id="toggle-sol-btn" onclick="toggleSolutions()">👁️ Ver solucionario</button>
@@ -722,12 +741,13 @@
 
   <main class="sheet">
 
-    <!-- ==================== PRUEBA B ==================== -->
-    <section id="prueba-b" class="test-section active">
+    <!-- ==================== NIVEL FÁCIL (PRUEBA B) ==================== -->
+    <section id="nivel-facil" class="test-section active">
       <header class="sheet-header">
         <div class="unit-badge">4</div>
         <div class="header-top-row">
-          <h1 class="eval-title">Suerte Enani - TK!</h1>
+          <h1 class="eval-title">Prueba de evaluación</h1>
+          <span class="prueba-tag">NIVEL FÁCIL</span>
         </div>
       </header>
 
@@ -797,19 +817,16 @@
         </div>
       </div>
 
-      <!-- Actividad 1 B -->
+      <!-- Actividad 1 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">1</span>
           <span class="act-title">Explica con qué se preparaba la «bebida de los dioses», cómo se tomaba, cómo sabía y qué propiedades tenía.</span>
         </div>
         <textarea class="lined-area" id="b-1" rows="3" placeholder="Escribe aquí tu respuesta..."></textarea>
-        <div class="solution-box">
-          <strong>Solucionario:</strong> Se preparaba con agua y semillas de cacao, se tomaba fría, era amarga y tenía propiedades energéticas.
-        </div>
       </div>
 
-      <!-- Actividad 2 B -->
+      <!-- Actividad 2 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">2</span>
@@ -821,30 +838,20 @@
           <div class="num-row"><span>3.</span><input class="lined-input" id="b-2-3" type="text" placeholder="Tercera novedad..." /></div>
           <div class="num-row"><span>4.</span><input class="lined-input" id="b-2-4" type="text" placeholder="Cuarta novedad..." /></div>
         </div>
-        <div class="solution-box">
-          <strong>Solucionario:</strong><br>
-          1. Tomarla caliente o a temperatura ambiente, y con azúcar.<br>
-          2. Añadirle vainilla, canela o anises, y servirla batida.<br>
-          3. Añadirle frutos secos triturados.<br>
-          4. Utilizar leche en lugar de agua en la preparación.
-        </div>
       </div>
 
-      <!-- Actividad 3 B -->
+      <!-- Actividad 3 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">3</span>
           <span class="act-title">Escribe una afirmación verdadera sobre el texto.</span>
         </div>
         <textarea class="lined-area" id="b-3" rows="2" placeholder="Escribe una afirmación verdadera basada en la lectura..."></textarea>
-        <div class="solution-box">
-          <strong>Ejemplo de respuesta (6.º Primaria):</strong> «Los indígenas tomaban esa bebida fría y servía para tener mucha energía sin comer nada más».
-        </div>
       </div>
 
-      <div class="page-divider"><span>Página 2 · Prueba B</span></div>
+      <div class="page-divider"><span>Segunda parte · Nivel Fácil</span></div>
 
-      <!-- Actividad 4 B -->
+      <!-- Actividad 4 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">4</span>
@@ -868,69 +875,57 @@
             <input class="lined-input" id="b-4-4" type="text" value="¡Cuanto te he echado de menos! Aún no me creo que hayas vuelto." />
           </li>
         </ul>
-        <div class="solution-box">
-          <strong>Solucionario:</strong><br>
-          • ¡<strong>Qué</strong> calor hace aquí! ¿<strong>Quién</strong> quiere un helado?<br>
-          • ¡<strong>Cómo</strong> has crecido! Estás tan alta como tu hermana.<br>
-          • ¿<strong>Cuándo</strong> iremos a la playa? Cuando vayamos, cogeré la gorra.<br>
-          • ¡<strong>Cuánto</strong> te he echado de menos! Aún no me creo que hayas vuelto.
-        </div>
       </div>
 
-      <!-- Actividad 5 B -->
+      <!-- Actividad 5 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">5</span>
           <span class="act-title">Completa el cuadro con las formas de los pronombres personales.</span>
         </div>
-        <table class="ficha-table">
-          <thead>
-            <tr>
-              <th colspan="2"></th>
-              <th>PRIMERA PERSONA</th>
-              <th>SEGUNDA PERSONA</th>
-              <th>TERCERA PERSONA</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="row-group" rowspan="2">SINGULAR</td>
-              <td class="sub-group">Tónicos</td>
-              <td><input id="b-5-st1" type="text" placeholder="..." /></td>
-              <td><input id="b-5-st2" type="text" placeholder="..." /></td>
-              <td><input id="b-5-st3" type="text" placeholder="..." /></td>
-            </tr>
-            <tr>
-              <td class="sub-group">Átonos</td>
-              <td><input id="b-5-sa1" type="text" placeholder="..." /></td>
-              <td><input id="b-5-sa2" type="text" placeholder="..." /></td>
-              <td><input id="b-5-sa3" type="text" placeholder="..." /></td>
-            </tr>
-            <tr>
-              <td class="row-group" rowspan="2">PLURAL</td>
-              <td class="sub-group">Tónicos</td>
-              <td><input id="b-5-pt1" type="text" placeholder="..." /></td>
-              <td><input id="b-5-pt2" type="text" placeholder="..." /></td>
-              <td><input id="b-5-pt3" type="text" placeholder="..." /></td>
-            </tr>
-            <tr>
-              <td class="sub-group">Átonos</td>
-              <td><input id="b-5-pa1" type="text" placeholder="..." /></td>
-              <td><input id="b-5-pa2" type="text" placeholder="..." /></td>
-              <td><input id="b-5-pa3" type="text" placeholder="..." /></td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="solution-box">
-          <strong>Solucionario (cuadro completo):</strong><br>
-          • <strong>Singular Tónicos:</strong> 1.ª: <em>yo, mí, conmigo</em> | 2.ª: <em>tú, ti, contigo, usted</em> | 3.ª: <em>él, ella, ello, sí, consigo</em>.<br>
-          • <strong>Singular Átonos:</strong> 1.ª: <em>me</em> | 2.ª: <em>te</em> | 3.ª: <em>lo, la, le, se</em>.<br>
-          • <strong>Plural Tónicos:</strong> 1.ª: <em>nosotros, nosotras</em> | 2.ª: <em>vosotros, vosotras, ustedes</em> | 3.ª: <em>ellos, ellas, sí, consigo</em>.<br>
-          • <strong>Plural Átonos:</strong> 1.ª: <em>nos</em> | 2.ª: <em>os</em> | 3.ª: <em>los, las, les, se</em>.
+        <div class="table-wrapper">
+          <table class="ficha-table">
+            <thead>
+              <tr>
+                <th colspan="2"></th>
+                <th>PRIMERA PERSONA</th>
+                <th>SEGUNDA PERSONA</th>
+                <th>TERCERA PERSONA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-group" rowspan="2">SINGULAR</td>
+                <td class="sub-group">Tónicos</td>
+                <td><textarea class="cell-area" id="b-5-st1" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-st2" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-st3" placeholder="..."></textarea></td>
+              </tr>
+              <tr>
+                <td class="sub-group">Átonos</td>
+                <td><textarea class="cell-area" id="b-5-sa1" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-sa2" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-sa3" placeholder="..."></textarea></td>
+              </tr>
+              <tr>
+                <td class="row-group" rowspan="2">PLURAL</td>
+                <td class="sub-group">Tónicos</td>
+                <td><textarea class="cell-area" id="b-5-pt1" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-pt2" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-pt3" placeholder="..."></textarea></td>
+              </tr>
+              <tr>
+                <td class="sub-group">Átonos</td>
+                <td><textarea class="cell-area" id="b-5-pa1" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-pa2" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="b-5-pa3" placeholder="..."></textarea></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Actividad 6 B -->
+      <!-- Actividad 6 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">6</span>
@@ -946,14 +941,9 @@
             <input class="lined-input" id="b-6-2" type="text" placeholder="Escribe tu oración..." />
           </div>
         </div>
-        <div class="solution-box">
-          <strong>Ejemplo de respuesta (6.º Primaria):</strong><br>
-          • Dos pronombres átonos: <em>¿<strong>Me lo</strong> prestas un momento?</em><br>
-          • Tónico en plural + átono en singular: <em><strong>Ellos te</strong> ayudarán con los deberes.</em>
-        </div>
       </div>
 
-      <!-- Actividad 7 B -->
+      <!-- Actividad 7 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">7</span>
@@ -977,24 +967,22 @@
           <div class="newspaper-headline-preview" id="preview-b">Elige un titular arriba...</div>
           <textarea id="b-7-text" placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
         </div>
-        <div class="solution-box">
-          <strong>Ejemplo de noticia (6.º Primaria):</strong> Se ha rellenado arriba una noticia sencilla contando qué se ha abierto, cuándo, dónde y qué ofrecieron el día de la inauguración.
-        </div>
       </div>
 
       <footer class="sheet-footer">
         <span>LENGUA CASTELLANA 6.º PRIMARIA · Unidad 4</span>
-        <span>Prueba B</span>
+        <span>Nivel Fácil</span>
       </footer>
     </section>
 
 
-    <!-- ==================== PRUEBA A ==================== -->
-    <section id="prueba-a" class="test-section">
+    <!-- ==================== NIVEL DIFÍCIL (PRUEBA A) ==================== -->
+    <section id="nivel-dificil" class="test-section">
       <header class="sheet-header">
         <div class="unit-badge">4</div>
         <div class="header-top-row">
-          <h1 class="eval-title">Suerte Enani - TK!</h1>
+          <h1 class="eval-title">Prueba de evaluación</h1>
+          <span class="prueba-tag">NIVEL DIFÍCIL</span>
         </div>
       </header>
 
@@ -1063,19 +1051,16 @@
         </div>
       </div>
 
-      <!-- Actividad 1 A -->
+      <!-- Actividad 1 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">1</span>
           <span class="act-title">Escribe tres características de la «bebida de los dioses» que la diferencien de nuestro actual chocolate a la taza.</span>
         </div>
         <textarea class="lined-area" id="a-1" rows="3" placeholder="Escribe las tres diferencias..."></textarea>
-        <div class="solution-box">
-          <strong>Ejemplo de respuesta (6.º Primaria):</strong> Que era amarga, que se tomaba fría y que se hacía con agua en vez de leche.
-        </div>
       </div>
 
-      <!-- Actividad 2 A -->
+      <!-- Actividad 2 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">2</span>
@@ -1123,26 +1108,20 @@
             </select>
           </div>
         </div>
-        <div class="solution-box">
-          <strong>Solucionario (de izquierda a derecha):</strong> <strong>4</strong>, <strong>3</strong>, <strong>1</strong>, <strong>2</strong>.
-        </div>
       </div>
 
-      <!-- Actividad 3 A -->
+      <!-- Actividad 3 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">3</span>
           <span class="act-title">Copia expresiones de los distintos párrafos que sirvan para ordenar los hechos en el tiempo.</span>
         </div>
         <textarea class="lined-area" id="a-3" rows="2" placeholder="Escribe las expresiones temporales del texto..."></textarea>
-        <div class="solution-box">
-          <strong>Solucionario:</strong> <em>En un primer momento, posteriormente, más tarde, muchos años después.</em>
-        </div>
       </div>
 
-      <div class="page-divider"><span>Página 4 · Prueba A</span></div>
+      <div class="page-divider"><span>Segunda parte · Nivel Difícil</span></div>
 
-      <!-- Actividad 4 A -->
+      <!-- Actividad 4 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">4</span>
@@ -1170,17 +1149,9 @@
             <input class="lined-input" id="a-4-5" type="text" placeholder="Fragmento del texto..." />
           </div>
         </div>
-        <div class="solution-box">
-          <strong>Solucionario:</strong><br>
-          • <strong>Densa:</strong> <em>esta bebida, amarga y <strong>espesa</strong></em>.<br>
-          • <strong>Andar:</strong> <em>se podía <strong>caminar</strong> una larga jornada</em>.<br>
-          • <strong>Gustos:</strong> <em>para adaptarla a los <strong>paladares</strong> más exigentes</em>.<br>
-          • <strong>Obsequiados:</strong> <em>eran <strong>agasajados</strong> por los indígenas</em>.<br>
-          • <strong>Sabrosísima:</strong> <em>una <strong>riquísima</strong> bebida espumosa</em>.
-        </div>
       </div>
 
-      <!-- Actividad 5 A -->
+      <!-- Actividad 5 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">5</span>
@@ -1192,12 +1163,9 @@
           <input class="lined-input" id="a-5-3" type="text" placeholder="Exclamación 1 (con tilde en el exclamativo)..." />
           <input class="lined-input" id="a-5-4" type="text" placeholder="Exclamación 2 (con tilde en el exclamativo)..." />
         </div>
-        <div class="solution-box">
-          <strong>Ejemplo de respuesta (6.º Primaria):</strong> ¿De dónde sacaban las semillas de cacao? ¿Por qué le añadieron azúcar y vainilla? ¡Qué buen invento fue echarle leche! ¡Cómo les gustaba esta bebida en Europa!
-        </div>
       </div>
 
-      <!-- Actividad 6 A -->
+      <!-- Actividad 6 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">6</span>
@@ -1226,32 +1194,27 @@
           </div>
         </div>
 
-        <table class="ficha-table">
-          <thead>
-            <tr>
-              <th>Primera persona</th>
-              <th>Segunda persona</th>
-              <th>Tercera persona</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><input id="a-6-p1" type="text" placeholder="Escribe los de 1.ª persona..." /></td>
-              <td><input id="a-6-p2" type="text" placeholder="Escribe los de 2.ª persona..." /></td>
-              <td><input id="a-6-p3" type="text" placeholder="Escribe los de 3.ª persona..." /></td>
-            </tr>
-          </tbody>
-        </table>
-
-        <div class="solution-box">
-          <strong>Solucionario:</strong><br>
-          • <strong>Tónicos (azul):</strong> <em>mí, ellos, tú</em>.<br>
-          • <strong>Átonos (rojo):</strong> <em>nos, me, las, os, la (de prepararla), los (de invítalos)</em>.<br>
-          • <strong>Primera persona:</strong> <em>nos, mí, me</em> | <strong>Segunda persona:</strong> <em>os, tú</em> | <strong>Tercera persona:</strong> <em>las, ellos, la, los</em>.
+        <div class="table-wrapper">
+          <table class="ficha-table">
+            <thead>
+              <tr>
+                <th>Primera persona</th>
+                <th>Segunda persona</th>
+                <th>Tercera persona</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><textarea class="cell-area" id="a-6-p1" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="a-6-p2" placeholder="..."></textarea></td>
+                <td><textarea class="cell-area" id="a-6-p3" placeholder="..."></textarea></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <!-- Actividad 7 A -->
+      <!-- Actividad 7 -->
       <div class="activity">
         <div class="activity-header">
           <span class="act-num">7</span>
@@ -1275,14 +1238,11 @@
           <div class="newspaper-headline-preview" id="preview-a">Elige un titular arriba...</div>
           <textarea id="a-7-text" placeholder="Escribe aquí el cuerpo de la noticia (respondiendo a qué ocurrió, quiénes participaron, cuándo, dónde y por qué)..."></textarea>
         </div>
-        <div class="solution-box">
-          <strong>Ejemplo de noticia (6.º Primaria):</strong> Se ha rellenado arriba una noticia sencilla contando qué pasó en el colegio, quiénes fueron, cuándo se celebró y para qué se recaudó el dinero.
-        </div>
       </div>
 
       <footer class="sheet-footer">
         <span>LENGUA CASTELLANA 6.º PRIMARIA · Unidad 4</span>
-        <span>Prueba A</span>
+        <span>Nivel Difícil</span>
       </footer>
     </section>
 
@@ -1292,7 +1252,7 @@
     // Respuestas para rellenar al pulsar "Ver solucionario"
     const officialSolutions = {
       inputs: {
-        // Prueba B
+        // Nivel Fácil (Prueba B)
         'b-1': 'Se preparaba con agua y semillas de cacao, se tomaba fría, era amarga y tenía propiedades energéticas.',
         'b-2-1': 'Tomarla caliente o a temperatura ambiente, y con azúcar.',
         'b-2-2': 'Añadirle vainilla, canela o anises, y servirla batida.',
@@ -1303,23 +1263,23 @@
         'b-4-2': '¡Cómo has crecido! Estás tan alta como tu hermana.',
         'b-4-3': '¿Cuándo iremos a la playa? Cuando vayamos, cogeré la gorra.',
         'b-4-4': '¡Cuánto te he echado de menos! Aún no me creo que hayas vuelto.',
-        'b-5-st1': 'yo, mí, conmigo',
-        'b-5-st2': 'tú, ti, contigo, usted',
-        'b-5-st3': 'él, ella, ello, sí, consigo',
+        'b-5-st1': 'yo, mí,\nconmigo',
+        'b-5-st2': 'tú, ti,\ncontigo, usted',
+        'b-5-st3': 'él, ella, ello,\nsí, consigo',
         'b-5-sa1': 'me',
         'b-5-sa2': 'te',
-        'b-5-sa3': 'lo, la, le, se',
-        'b-5-pt1': 'nosotros, nosotras',
-        'b-5-pt2': 'vosotros, vosotras, ustedes',
-        'b-5-pt3': 'ellos, ellas, sí, consigo',
+        'b-5-sa3': 'lo, la,\nle, se',
+        'b-5-pt1': 'nosotros,\nnosotras',
+        'b-5-pt2': 'vosotros,\nvosotras, ustedes',
+        'b-5-pt3': 'ellos, ellas,\nsí, consigo',
         'b-5-pa1': 'nos',
         'b-5-pa2': 'os',
-        'b-5-pa3': 'los, las, les, se',
+        'b-5-pa3': 'los, las,\nles, se',
         'b-6-1': '¿Me lo prestas un momento?',
         'b-6-2': 'Ellos te ayudarán con los deberes.',
         'b-7-text': 'El viernes pasado abrieron en mi barrio una chocolatería nueva llamada «El templo del cacao». Muchos niños y padres fueron a merendar porque el primer día invitaban a un vaso de chocolate caliente con almendras y churros.',
 
-        // Prueba A
+        // Nivel Difícil (Prueba A)
         'a-1': 'Que era amarga, que se tomaba fría y que se hacía con agua en vez de leche.',
         'a-2-1': '4',
         'a-2-2': '3',
@@ -1337,7 +1297,7 @@
         'a-5-4': '¡Cómo les gustaba esta bebida en Europa!',
         'a-6-p1': 'nos, mí, me',
         'a-6-p2': 'os, tú',
-        'a-6-p3': 'las, ellos, la, los',
+        'a-6-p3': 'las, ellos,\nla, los',
         'a-7-text': 'El sábado por la mañana se celebró en el patio del colegio una chocolatada solidaria. Vinieron más de doscientas personas entre alumnos, profesores y familias, y con lo que se recaudó se comprarán libros y material escolar para los niños que lo necesitan.'
       }
     };
@@ -1345,7 +1305,19 @@
     // Memoria temporal para guardar lo que haya escrito el alumno antes de abrir el solucionario
     let savedUserState = null;
 
-    // Cambiar entre Prueba B y Prueba A
+    // Ajustar altura automática de celdas de tabla
+    function autoResizeCells() {
+      document.querySelectorAll('table.ficha-table textarea.cell-area').forEach(el => {
+        el.style.height = 'auto';
+        el.style.height = Math.max(44, el.scrollHeight) + 'px';
+      });
+    }
+
+    document.querySelectorAll('table.ficha-table textarea.cell-area').forEach(el => {
+      el.addEventListener('input', autoResizeCells);
+    });
+
+    // Cambiar entre Nivel Fácil y Nivel Difícil
     function switchTest(targetId) {
       document.querySelectorAll('.test-section').forEach(sec => {
         sec.classList.toggle('active', sec.id === targetId);
@@ -1353,6 +1325,7 @@
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.target === targetId);
       });
+      autoResizeCells();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1424,6 +1397,8 @@
           }
         });
       }
+
+      autoResizeCells();
     }
 
     // Actualizar titular en el recuadro de noticia
@@ -1431,7 +1406,7 @@
       document.getElementById(previewId).textContent = text;
     }
 
-    // Interactividad para rodear pronombres de azul (tónicos) o rojo (átonos) en Prueba A
+    // Interactividad para rodear pronombres de azul (tónicos) o rojo (átonos) en Nivel Difícil
     document.querySelectorAll('.word-token').forEach(token => {
       token.addEventListener('click', () => {
         if (!token.classList.contains('tonic') && !token.classList.contains('atonic')) {
@@ -1479,6 +1454,8 @@
 
       const preview = activeSection.querySelector('.newspaper-headline-preview');
       if (preview) preview.textContent = 'Elige un titular arriba...';
+
+      autoResizeCells();
     }
   </script>
 </body>
